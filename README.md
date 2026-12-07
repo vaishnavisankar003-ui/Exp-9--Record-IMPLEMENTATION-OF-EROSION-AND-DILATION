@@ -59,33 +59,45 @@ Create a structuring element (kernel) of suitable size.
 Compare the original, eroded, and dilated images.
 
 ## Program
-### Original Image
 ```
 import cv2
 import matplotlib.pyplot as plt
-img = cv2.imread("nature.jpg")
-plt.imshow(cv2.cvtColor(img, cv2.COLOR_BGR2RGB))
-plt.title("Original Image")
-plt.axis("off")
-plt.show()
-```
-### Erosion
-```
-kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (5, 5))
-erosion = cv2.erode(img, kernel, iterations=1)
-plt.imshow(erosion, cmap="gray")
-plt.title("Image Erosion")
-plt.axis("off")
-plt.show()
-```
-### Dilation
-```
-kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (5, 5))
-dilation = cv2.dilate(img, kernel, iterations=1)
-plt.imshow(dilation, cmap="gray")
-plt.title("Image Dilation")
-plt.axis("off")
-plt.show()
+
+# Create a blank image
+image = np.zeros((500, 500, 3), dtype=np.uint8)
+
+# Add text on the image using cv2.putText
+font = cv2.FONT_HERSHEY_SIMPLEX
+cv2.putText(image, 'Shrivarshan', (100, 250), font, 1, (255, 255, 255), 2, cv2.LINE_AA)
+
+# Display the input image
+plt.imshow(cv2.cvtColor(image, cv2.COLOR_BGR2RGB))  # Convert BGR to RGB for displaying
+plt.title("Input Image with Text")
+plt.axis('off')
+
+# Create a simple square kernel (3x3)
+kernel = np.ones((3, 3), np.uint8)
+
+# Apply erosion (shrinking effect)
+eroded_image = cv2.erode(image, kernel, iterations=1)
+
+# Display the eroded image
+plt.imshow(cv2.cvtColor(eroded_image, cv2.COLOR_BGR2RGB))  # Convert BGR to RGB
+plt.title("Eroded Image")
+plt.axis('off')
+
+
+# Apply dilation (expanding effect)
+dilated_image = cv2.dilate(image, kernel, iterations=1)
+
+
+# Display the dilated image
+plt.imshow(cv2.cvtColor(dilated_image, cv2.COLOR_BGR2RGB))  # Convert BGR to RGB
+plt.title("Dilated Image")
+plt.axis('off')
+
+
+
 ```
 
 ## Output
